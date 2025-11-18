@@ -19,3 +19,7 @@ public class RARPClient {
         sc.close();
     }
 }
+/*
+Enter MAC to RARP lookup: AA:BB:CC:11:22:33
+IP for AA:BB:CC:11:22:33 -> 192.168.1.2
+*/

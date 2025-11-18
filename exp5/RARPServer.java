@@ -20,3 +20,8 @@ public class RARPServer {
         }
     }
 }
+
+/*
+RARP Server on 7778
+Lookup for MAC: AA:BB:CC:11:22:33
+*/

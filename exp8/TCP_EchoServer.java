@@ -3,23 +3,37 @@ import java.net.*;
 
 public class TCP_EchoServer {
     public static void main(String[] args) throws Exception {
-        int port = 8888;
-        ServerSocket server = new ServerSocket(port);
-        System.out.println("TCP Echo Server on " + port);
+
+        ServerSocket ss = new ServerSocket(5000);
+        System.out.println("Echo Server Running...");
+
+        Socket s = ss.accept();
+        System.out.println("Client Connected");
+
+        BufferedReader in =
+            new BufferedReader(new InputStreamReader(s.getInputStream()));
+
+        PrintWriter out =
+            new PrintWriter(s.getOutputStream(), true);
+
         while (true) {
-            Socket sock = server.accept();
-            new Thread(() -> {
-                try (Socket s = sock;
-                     BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
-                     PrintWriter out = new PrintWriter(s.getOutputStream(), true)) {
-                    String line;
-                    while ((line = in.readLine()) != null) {
-                        out.println("Echo: " + line);
-                    }
-                } catch (IOException e) {
-                    System.out.println("Client connection closed.");
-                }
-            }).start();
+            String msg = in.readLine();      // Receive from client
+            if (msg == null) break;
+
+            System.out.println("Client: " + msg);
+
+            out.println(msg);               // Echo back
         }
+
+        s.close();
+        ss.close();
     }
 }
+
+/*
+Echo Server Running...
+Client Connected
+Client: helo
+Client: oi
+Client: hello
+*/

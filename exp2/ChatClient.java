@@ -1,35 +1,23 @@
 import java.io.*;
 import java.net.*;
-import java.util.Scanner;
 
 public class ChatClient {
     public static void main(String[] args) throws Exception {
-        String host = "localhost";
-        int port = 9000;
-        Socket socket = new Socket(host, port);
 
-        BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-        PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
-        Scanner sc = new Scanner(System.in);
+        Socket s = new Socket("localhost", 5000);
+        System.out.println("Connected to server!");
 
-        // Thread to read from server
-        new Thread(() -> {
-            try {
-                String line;
-                while ((line = in.readLine()) != null) {
-                    System.out.println("[Server] " + line);
-                }
-            } catch (IOException e) { System.out.println("Disconnected from server."); }
-        }).start();
+        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+        BufferedReader keyboard = new BufferedReader(new InputStreamReader(System.in));
 
-        // Read from user and send
         while (true) {
-            String msg = sc.nextLine();
+            System.out.print("Client: ");
+            String msg = keyboard.readLine();
             out.println(msg);
-            if ("exit".equalsIgnoreCase(msg)) break;
-        }
 
-        socket.close();
-        sc.close();
+            String reply = in.readLine();
+            System.out.println("Server: " + reply);
+        }
     }
 }

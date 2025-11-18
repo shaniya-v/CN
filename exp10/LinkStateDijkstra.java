@@ -1,7 +1,7 @@
 import java.util.*;
 
 public class LinkStateDijkstra {
-    static final int INF = 1_000_000;
+    static final int INF = 999_999; // match prompt: use 999999 for INF
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.print("Number of nodes: ");
@@ -13,8 +13,12 @@ public class LinkStateDijkstra {
                 w[i][j] = sc.nextInt();
             }
         }
-        System.out.print("Enter source node index: ");
+        System.out.print("Enter source node index (0.." + (n-1) + "): ");
         int src = sc.nextInt();
+        while (src < 0 || src >= n) {
+            System.out.print("Invalid source index. Enter source node index (0.." + (n-1) + "): ");
+            src = sc.nextInt();
+        }
 
         int[] dist = new int[n];
         int[] prev = new int[n];
@@ -44,8 +48,12 @@ public class LinkStateDijkstra {
             System.out.println("To " + i + " cost=" + (dist[i]>=INF?"INF":dist[i]));
         }
 
-        System.out.print("Enter dest to show path: ");
+        System.out.print("Enter dest to show path (0.." + (n-1) + "): ");
         int dest = sc.nextInt();
+        while (dest < 0 || dest >= n) {
+            System.out.print("Invalid dest index. Enter dest (0.." + (n-1) + "): ");
+            dest = sc.nextInt();
+        }
         if (dist[dest] >= INF) {
             System.out.println("No path to " + dest);
         } else {
@@ -57,3 +65,18 @@ public class LinkStateDijkstra {
         sc.close();
     }
 }
+
+/*
+Number of nodes: 2
+Enter adjacency weight matrix (use 999999 for INF):
+4
+5
+2
+8
+Enter source node index (0..1): 1
+Shortest distances from 1:
+To 0 cost=2
+To 1 cost=0
+Enter dest to show path (0..1): 0
+Path: [1, 0] cost=2
+*/

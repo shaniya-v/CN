@@ -20,3 +20,8 @@ public class UDP_EchoServer {
         }
     }
 }
+
+/*
+UDP Echo Server listening on port 9876
+Received from /127.0.0.1:51781 -> hello
+*/

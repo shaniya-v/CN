@@ -38,3 +38,7 @@ public class UDP_EchoServer {
         }
     }
 }
+/*
+UDP Echo Server is running on port 9876...
+Client: hey
+*/

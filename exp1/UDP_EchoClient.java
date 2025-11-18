@@ -32,3 +32,8 @@ public class UDP_EchoClient {
         sc.close();
     }
 }
+/*
+Enter message: hello
+Reply: hello
+Verification: MATCH
+*/

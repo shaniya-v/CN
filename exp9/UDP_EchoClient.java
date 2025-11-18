@@ -39,3 +39,8 @@ public class UDP_EchoClient {
         }
     }
 }
+/*
+Enter message: hey
+Echo from server: hey
+Enter message:
+*/

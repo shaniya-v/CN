@@ -74,3 +74,22 @@ public class DistanceVector {
         sc.close();
     }
 }
+
+/*
+Number of nodes: 2
+Enter adjacency cost matrix (use 999999 for INF):
+1
+2
+3
+4
+Distance tables (cost) after convergence:
+From node 0:
+  to 0 cost=0 next=0
+  to 1 cost=2 next=1
+From node 1:
+  to 0 cost=3 next=0
+  to 1 cost=0 next=1
+Enter source node index: 0
+Enter dest node index: 1
+Path: [0, 1], cost=2
+*/

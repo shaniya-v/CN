@@ -1,23 +1,33 @@
 import java.io.*;
 import java.net.*;
-import java.util.Scanner;
+import java.util.*;
 
 public class TCP_EchoClient {
     public static void main(String[] args) throws Exception {
-        String host = "localhost"; int port=8888;
-        try (Socket s = new Socket(host, port);
-             BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
-             PrintWriter out = new PrintWriter(s.getOutputStream(), true);
-             Scanner sc = new Scanner(System.in)) {
 
-            System.out.println("Connected to echo server. Type 'exit' to quit.");
-            while (true) {
-                String msg = sc.nextLine();
-                out.println(msg);
-                if ("exit".equalsIgnoreCase(msg)) break;
-                String reply = in.readLine();
-                System.out.println("Server: " + reply);
-            }
+        Socket s = new Socket("localhost", 5000);
+
+        BufferedReader in =
+            new BufferedReader(new InputStreamReader(s.getInputStream()));
+
+        PrintWriter out =
+            new PrintWriter(s.getOutputStream(), true);
+
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            System.out.print("Enter message: ");
+            String msg = sc.nextLine();
+
+            out.println(msg);            // Send to server
+
+            String reply = in.readLine();   // Receive echo
+            System.out.println("Server Echo: " + reply);
         }
     }
 }
+
+/*
+Enter message: hey
+Server Echo: hey
+*/
